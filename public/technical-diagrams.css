@@ -1,0 +1,62 @@
+.technical-diagram{--td-ink:#ecf1f3;--td-muted:#a8b6bf;--td-red:#de6269;--td-cyan:#97d7e1;background:#111b22;color:var(--td-ink);border:1px solid #35454f;overflow:hidden;isolation:isolate;font-size:16px;line-height:1.6}
+.technical-diagram *{box-sizing:border-box}
+.technical-diagram .td-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px 0}
+.technical-diagram .td-eyebrow,.technical-diagram .td-key{font-size:12px;letter-spacing:.13em;line-height:1.5;font-weight:400}
+.technical-diagram .td-eyebrow{color:#d8e1e6}
+.technical-diagram .td-key{display:flex;align-items:center;gap:10px;color:#9eafb9}
+.technical-diagram .td-key i{display:block;width:20px;height:6px;border-top:1px solid var(--td-red);border-bottom:1px solid var(--td-red)}
+.technical-diagram .td-intro{padding:25px 30px 18px;max-width:700px}
+.technical-diagram .td-intro h3{font:inherit;font-size:clamp(26px,3vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.045em;margin:0 0 12px;color:#f2f5f6}
+.technical-diagram .td-intro p{font-size:16px;color:var(--td-muted);margin:0;line-height:1.65}
+.technical-diagram .td-stage{position:relative;background:radial-gradient(ellipse at 50% 46%,#263d4b55,transparent 68%);margin:0;overflow:hidden}
+.technical-diagram .td-stage svg{display:block;width:100%;height:auto;max-height:485px;min-height:260px}
+.technical-diagram .td-svg-label,.technical-diagram .td-callout text{font-family:inherit;font-size:14px;letter-spacing:.12em;fill:#9fbbc9}
+.technical-diagram .td-probe-label{font-size:13px;letter-spacing:.14em}
+.technical-diagram .td-region path{fill:#d84e5610;stroke:transparent;stroke-width:2;transition:fill .35s,stroke .35s}
+.technical-diagram .td-region.is-active path{fill:#d84e563d;stroke:#e28389}
+.technical-diagram .td-callout{opacity:.52;transition:opacity .35s}
+.technical-diagram .td-callout path{fill:none;stroke:#829aa7;stroke-width:1}
+.technical-diagram .td-callout circle{fill:#829aa7}
+.technical-diagram .td-callout.is-active{opacity:1}
+.technical-diagram .td-callout.is-active text{fill:#f1d3d6}
+.technical-diagram .td-callout.is-active path{stroke:#e28389}
+.technical-diagram .td-callout.is-active circle{fill:#e28389}
+.technical-diagram .td-beam-travel{animation:td-beam-flow 4.5s linear infinite}
+.technical-diagram .td-fan-ray{animation:td-fan-breathe 5s ease-in-out infinite alternate}
+.technical-diagram .td-controls{padding:15px 30px 24px}
+.technical-diagram .td-button-group{display:flex;flex-wrap:wrap;gap:9px}
+.technical-diagram .td-button-group button{appearance:none;border:1px solid #4c606c;background:transparent;color:#c4d1d8;padding:11px 16px;font:inherit;font-size:14px;line-height:1.35;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.technical-diagram .td-button-group button:hover{border-color:#bdcdd6;color:#fff;transform:translateY(-1px)}
+.technical-diagram .td-button-group button:focus-visible{outline:2px solid #9cdae4;outline-offset:4px}
+.technical-diagram .td-button-group button[aria-pressed=true]{background:#e0e7e9;border-color:#e0e7e9;color:#15232c}
+.technical-diagram .td-control-mark{display:block;flex-shrink:0;width:10px;height:10px;border:1px solid currentColor;position:relative}
+.technical-diagram .td-button-group button[aria-pressed=true] .td-control-mark:after{content:'';position:absolute;inset:2px;background:#c23d46}
+.technical-diagram .td-explanation{border-top:1px solid #34464f;margin:0 30px;padding:24px 0;min-height:148px}
+.technical-diagram .td-explanation h4{font:inherit;font-size:18px;font-weight:400;letter-spacing:-.025em;line-height:1.4;color:#eef3f5;margin:0 0 9px}
+.technical-diagram .td-explanation p{font:inherit;font-size:16px;line-height:1.7;color:var(--td-muted);margin:0;max-width:780px}
+.technical-diagram .td-note{padding:17px 30px;border-top:1px solid #30414a;font-size:12px;line-height:1.6;letter-spacing:.025em;color:#9bafb9;background:#0e171c}
+.technical-diagram .td-scan-view[hidden]{display:none!important}
+.technical-diagram .td-wave{fill:none;stroke:#9de0e8;stroke-width:2.2;stroke-linejoin:round}
+.technical-diagram .td-wave-glow{fill:none;stroke:#8fe2ed;stroke-opacity:.15;stroke-width:11;stroke-linejoin:round;filter:blur(4px)}
+.technical-diagram .td-scan-cursor{animation:td-scan-travel 8s linear infinite;opacity:.6}
+.technical-diagram .td-echo-label path{fill:none;stroke:#9eb9c9;stroke-width:1}
+.technical-diagram .td-echo-label text{font-family:inherit;font-size:13px;letter-spacing:.08em;fill:#c6dce8}
+.technical-diagram .td-map-indications{opacity:.9}
+.technical-diagram .td-restoration-pulse{animation:td-focus-pulse 4s ease-in-out infinite;transform-origin:378px 202px}
+.technical-diagram .td-restore-marker,.technical-diagram .td-review-marker{opacity:0;transition:opacity .4s}
+.technical-diagram .td-assess-marker{opacity:1;transition:opacity .4s}
+.technical-diagram[data-step=plan] .td-assess-marker{opacity:.3}
+.technical-diagram[data-step=plan] .td-crossing-focus{opacity:.7}
+.technical-diagram[data-step=restore] .td-assess-marker,.technical-diagram[data-step=review] .td-assess-marker{opacity:0}
+.technical-diagram[data-step=restore] .td-restore-marker{opacity:1}
+.technical-diagram[data-step=review] .td-review-marker{opacity:1}
+.technical-diagram[data-step=review] .td-crossing-focus{opacity:.2}
+.technical-diagram .td-weld-glow{filter:drop-shadow(0 0 8px #e97575);animation:td-weld-light 1.8s ease-in-out infinite alternate}
+.motion-paused .technical-diagram *,.motion-paused .technical-diagram *:before,.motion-paused .technical-diagram *:after{animation-play-state:paused!important}
+@keyframes td-beam-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-304}}
+@keyframes td-fan-breathe{from{opacity:.3}to{opacity:1}}
+@keyframes td-scan-travel{from{transform:translateX(0)}to{transform:translateX(642px)}}
+@keyframes td-focus-pulse{0%,100%{transform:scale(.92);opacity:.4}50%{transform:scale(1.12);opacity:1}}
+@keyframes td-weld-light{from{opacity:.5}to{opacity:1}}
+@media(max-width:700px){.technical-diagram .td-heading{padding:20px 20px 0;gap:15px}.technical-diagram .td-eyebrow{font-size:12px;letter-spacing:.08em}.technical-diagram .td-key{display:none}.technical-diagram .td-intro{padding:22px 20px 10px}.technical-diagram .td-intro h3{font-size:28px}.technical-diagram .td-stage svg{min-height:230px;max-height:380px}.technical-diagram .td-controls{padding:12px 20px 20px}.technical-diagram .td-button-group{gap:7px}.technical-diagram .td-button-group button{padding:10px 12px;font-size:14px;gap:8px;flex:1}.technical-diagram .td-stage-buttons{display:grid;grid-template-columns:1fr 1fr}.technical-diagram .td-explanation{margin:0 20px;padding:20px 0;min-height:0}.technical-diagram .td-note{padding:15px 20px}.technical-diagram .td-callout text{font-size:17px;letter-spacing:.07em}.technical-diagram .td-svg-label{font-size:17px;letter-spacing:.04em}.technical-diagram .td-probe-label{font-size:15px}.technical-diagram .td-echo-label text{font-size:16px;letter-spacing:.02em}.technical-diagram .td-probe-label{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.technical-diagram *,.technical-diagram *:before,.technical-diagram *:after{animation:none!important;transition:none!important}.technical-diagram .td-scan-cursor{transform:translateX(321px)}.technical-diagram .td-button-group button:hover{transform:none}}
