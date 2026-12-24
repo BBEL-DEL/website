@@ -1,10 +1,10 @@
 # Bankey Bihari Engineers LLP website
 
-A nine-page railway engineering website built from the supplied company presentations, KALMAR technical deck, company brochure and HTML draft, with manufacturer research for CTF SAURON, Xingtai Xianfeng and SPC Technovotum. Static HTML, CSS and JavaScript; no runtime dependencies, analytics, external font calls or backend service.
+Nine-page static railway engineering website with responsive layouts, the original BBEL logo, fluid motion backgrounds and interactive engineering diagrams. Partner profiles are text-only and all telephone links are office landlines.
 
-## Run and edit
+## Run and build
 
-Requires Node.js 20 or later. No package installation is necessary.
+Requires Node.js 20 or later. No dependencies or environment variables are needed.
 
 ```sh
 npm run dev
@@ -12,58 +12,35 @@ npm run check
 npm run build
 ```
 
-The development server prints its local URL. The build generates all nine pages and copies the publishable site to `dist/`.
+The build writes the production website to `dist/`.
 
-Edit page copy, metadata, shared navigation and footer in `src/site.mjs`. HTML files in `public/` are generated and will be overwritten. Edit styling and browser behaviour directly in `public/styles.css`, `public/app.js` and the dedicated motion/diagram files.
+## Edit the website
 
-| Page | Published file |
-|---|---|
-| Home | `index.html` |
-| Company | `company.html` |
-| Robotic reconditioning — CTF SAURON | `robotic-reconditioning.html` |
-| USFD testing — Xingtai Xianfeng | `usfd-testing.html` |
-| Phased-array testing — Technovotum | `phased-array-testing.html` |
-| Partners & team | `partners-team.html` |
-| Contact | `contact.html` |
-| Terms of use | `terms.html` |
-| Privacy notice | `privacy.html` |
+- `src/site.mjs`: page copy, metadata, shared navigation and footer.
+- `public/styles.css`: responsive design.
+- `public/app.js`: navigation, gallery, enquiry form and motion controls.
+- `public/rail-scene.js`, `public/fluid-motion.js`, `public/technical-diagrams.js`: engineering visuals and interactions.
+- `public/assets/`: bundled images and fonts; the Inter licence is included.
+- `scripts/`: generation, development server, validation, build and offline preview.
 
-## Design and interaction
+Generated HTML in `public/` is overwritten by `npm run build` and `npm run check`; edit the source template instead.
 
-The graphite, white and signal-red identity uses the original BBEL logo, framed from the supplied letterhead. The illustrative railway hero, flowing Canvas backgrounds and pointer-reactive buttons support the engineering theme. The homepage capability explorer and three service-page diagrams explain restoration stages, A/B-scan views and the rail head/web/base flange.
+## Vercel
 
-Motion has a pause control, reduced-motion handling and visibility-aware Canvas animation. The site includes responsive navigation, keyboard-operated capability tabs, a KALMAR equipment gallery and separate Terms/Privacy pages. Diagrams are concepts rather than measured inspection results. No audio is embedded.
+This repository is `BBEL-DEL/website`. Its `main` branch is connected to the owner's Vercel project.
 
-Arijeet Krishna Srivastava and Neelesh Agrawal have text-only profiles. Their photographs and all mobile numbers were removed as requested. Contact and footer use company office landlines and `bankeybiharillp@gmail.com`.
+The included `vercel.json` sets the build command to `npm run build`, the output directory to `dist`, and the framework to Other. Keep the repository root as Vercel's root directory. No backend, database or environment variables are required.
 
-## Enquiries
+Pages: Home, Company, Robotic reconditioning, USFD testing, Phased-array testing, Partners & team, Contact, Terms of use and Privacy.
 
-The form creates an email draft or copies the enquiry to the visitor's clipboard. It does not send email, submit to a server or store leads. The visitor reviews and sends through their email app. Without JavaScript, the form stays disabled and a direct email link remains available.
+## Enquiries and motion
 
-## Preview and publishing
+The enquiry form prepares an email draft or copies its text. The visitor reviews and sends it through their email app. The website does not send email or store leads. Motion has a pause control and respects reduced-motion preferences. Technical diagrams are explanatory illustrations, not measured inspection data.
 
-This version is prepared for review before the requested GitHub repository is created and pushed. A standalone offline preview can be generated with `node scripts/preview.mjs`; it embeds the nine pages and assets for review and is separate from the production website.
+## Search indexing
 
-All nine pages retain `noindex,nofollow` and `public/robots.txt` disallows crawling. These controls discourage indexing; they do not restrict access.
-
-For GitHub and Vercel:
-
-1. Place this project's contents at the repository root after preview review.
-2. Transfer the repository to the friend's GitHub account when ready; the receiving owner must accept a personal-account transfer.
-3. In the friend's Vercel account, import that GitHub repository. The included `vercel.json` sets `npm run build` and output `dist`. Use the Other framework preset. No environment variables are required.
-4. Add or purchase the chosen domain through the intended Vercel account and associate it with the project. Check current plan suitability for a commercial company website.
-5. For public launch, remove the robots meta tag in `src/site.mjs`, change `public/robots.txt` to `Allow: /`, update the draft-indexing assertions in `scripts/check.mjs`, and add the final canonical/share URLs and sitemap. Regenerate, validate and build.
-
-Official references: [GitHub repository transfer](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository), [Vercel Git import](https://vercel.com/docs/git), [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build).
-
-## Content and source decisions
-
-Supplier model names describe reference equipment rather than Bankey-owned inventory. Uploaded KALMAR photographs remain labelled 16/64; current 32+ catalogue information is not substituted for that model. Supplier patents remain with their respective rights holders; Bankey's role is authorised representation. ERC manufacturing remains planned, and axle/wheel testing is attributed to the company profile with scope to be confirmed.
-
-No current ISO or RDSO approval badge is asserted from the expired or historical documents. The Terms and Privacy pages describe this website and its enquiry workflow; they are draft website notices.
-
-Source notes are in `docs/source-review.md`, `docs/brochure-review.md`, `docs/paut-research.md` and `docs/supplier-research.md`. Current asset handling is recorded in `docs/asset-provenance.md`.
+The review-stage noindex tags and robots disallow remain enabled until the final domain and public launch are ready. To enable indexing, update the robots meta tag in `src/site.mjs`, `public/robots.txt`, and the matching assertions in `scripts/check.mjs`. Add canonical URLs and a sitemap for the final domain, then rebuild.
 
 ## Validation
 
-`npm run check` regenerates and validates all nine pages: JavaScript syntax, local assets, cross-page links and fragments (including query links), unique IDs/titles/headings, accessible references, office contacts, removed portraits/mobile numbers, supplier-IP wording and draft indexing controls. It rejects temporary QA pages. Browser checks and remaining limits are recorded in `docs/verification.md`.
+`npm run check` checks JavaScript syntax, page links and fragments, bundled assets, unique IDs, headings, accessible references, office-only contact numbers and draft indexing settings.

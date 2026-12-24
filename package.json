@@ -1,0 +1,14 @@
+{
+  "name": "bankey-bihari-engineers-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bankey Bihari Engineers LLP \u2014 railway engineering website",
+  "scripts": {
+    "dev": "node scripts/generate.mjs && node scripts/serve.mjs",
+    "build": "node scripts/generate.mjs && node scripts/build.mjs",
+    "check": "node scripts/generate.mjs && node --check src/site.mjs && node --check public/app.js && node --check public/rail-scene.js && node --check public/fluid-motion.js && node --check public/technical-diagrams.js && node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
